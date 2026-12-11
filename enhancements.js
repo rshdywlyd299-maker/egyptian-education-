@@ -9,7 +9,7 @@
   let last=null;
   try{last=raw?JSON.parse(raw):null}catch{}
   const saved=JSON.parse(localStorage.getItem('ee_progress')||'{}');
-  const course=(window.courses||[]).find(c=>c.title===title);
+  const course=courses.find(c=>c.title===title);
   let next=0;
   if(course){
    const firstMissing=course.lessons.findIndex((_,i)=>!saved[title+'_'+i]);
@@ -22,8 +22,8 @@
  const modal=document.querySelector('#lesson-modal');
  if(modal){
   modal.addEventListener('click',()=>{
-   if(!window.currentCourse)return;
-   try{localStorage.setItem('ee_last_lesson',JSON.stringify({title:window.currentCourse.title,index:window.currentIndex}))}catch{}
+   if(!currentCourse)return;
+   try{localStorage.setItem('ee_last_lesson',JSON.stringify({title:currentCourse.title,index:currentIndex}))}catch{}
   });
  }
 })();

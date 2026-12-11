@@ -108,3 +108,6 @@ body.dark-mode .course-extra-tools select{background:#1b263b;border-color:#34415
 .account-profile.show{display:inline-flex!important}
 .account-modal{z-index:99999!important}
 .account-card{max-height:90vh;overflow:auto}
+
+/* Keep the student account button visible on mobile; the generic ghost rule hides it otherwise. */
+@media(max-width:650px){.top>div .account-entry{display:inline-block!important;padding:8px 9px;font-size:10px;white-space:nowrap}.top>div .theme-toggle{display:none!important}}

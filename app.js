@@ -1,6 +1,19 @@
 const nav=document.querySelector('#nav');
-document.querySelector('#menu').onclick=()=>nav.classList.toggle('open');
-nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+const menuButton=document.querySelector('#menu');
+function setMobileNav(open){
+ if(!nav||!menuButton)return;
+ nav.classList.toggle('open',open);
+ menuButton.setAttribute('aria-expanded',String(open));
+ menuButton.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');
+}
+if(nav&&menuButton){
+ menuButton.addEventListener('click',()=>setMobileNav(!nav.classList.contains('open')));
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMobileNav(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMobileNav(false)});
+ document.addEventListener('click',e=>{
+  if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menuButton.contains(e.target))setMobileNav(false);
+ });
+}
 
 const courses=[
  {title:'أساسيات HTML و CSS',cat:'برمجة',lessons:[

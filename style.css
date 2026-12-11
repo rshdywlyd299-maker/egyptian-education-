@@ -10,3 +10,7 @@
 .quiz-card{background:#fbfaff;border:1px solid #eae7ff;border-radius:13px;padding:17px;margin:20px 0}.quiz-card h3{font-size:15px;line-height:1.8;margin:8px 0 12px}.quiz-option{display:block;width:100%;text-align:right;margin:7px 0;padding:10px 12px;border:1px solid #e8e7f2;border-radius:8px;background:#fff;color:#35405a;font:600 12px Cairo;cursor:pointer}.quiz-option:hover{border-color:#6959e8;background:#f4f2ff}.quiz-feedback{font-size:11px;color:#6959e8;margin:10px 0 0}.complete:disabled{opacity:.5;cursor:not-allowed}
 .offline-indicator{position:fixed;bottom:14px;right:14px;z-index:9;background:#e8f8ef;color:#16865d;border-radius:30px;padding:7px 12px;font-size:10px;font-weight:800;box-shadow:0 4px 18px #17213a12}.offline-indicator.is-offline{background:#fff0df;color:#a65a14}
 @media(max-width:650px){.gamify-stats{gap:6px}.gamify-stats span{font-size:10px;padding:6px 8px}.quiz-card{padding:13px}.quiz-card h3{font-size:13px}}
+
+/* Smart resume */
+.inside button{min-height:36px}
+.inside button:hover{transform:translateX(-3px);text-decoration:underline}

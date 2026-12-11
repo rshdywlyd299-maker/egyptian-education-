@@ -277,3 +277,13 @@ const offlineLabel=document.querySelector('#offline-indicator');
 function updateNetwork(){const online=navigator.onLine;offlineLabel.textContent=online?'● متصل بالإنترنت':'● وضع عدم الاتصال — المحتوى المحفوظ متاح';offlineLabel.classList.toggle('is-offline',!online)}
 window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);updateNetwork();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+
+/* Refresh the in-memory progress map after account data is merged from Supabase. */
+document.addEventListener('ee-account-updated',()=>{
+  try{
+    const latest=JSON.parse(localStorage.getItem('ee_progress')||'{}');
+    Object.keys(saved).forEach(key=>delete saved[key]);
+    Object.assign(saved,latest);
+    renderProgress();
+  }catch(error){console.error('Could not refresh merged student progress',error);}
+});

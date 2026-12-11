@@ -147,6 +147,7 @@ document.querySelector('#lesson-content').addEventListener('click',e=>{
   feedback.textContent='🎉 إجابة صحيحة! حصلت على 10 نقاط.';renderProgress();renderLesson();
  }else{feedback.textContent='❌ مش دي الإجابة الصحيحة. حاول مرة تانية!';}
 });
+function showToast(message){const toast=document.querySelector('#toast');if(!toast)return;toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600)}
 /* PWA installation */
 let installPrompt=null;
 const installBtn=document.querySelector('#install-app');

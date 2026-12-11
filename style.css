@@ -14,3 +14,41 @@
 /* Smart resume */
 .inside button{min-height:36px}
 .inside button:hover{transform:translateX(-3px);text-decoration:underline}
+
+/* Dark mode */
+body.dark-mode{background:#0d1220;color:#e8ecf7;color-scheme:dark}
+body.dark-mode .top,body.dark-mode .stats,body.dark-mode .tile,body.dark-mode .course,body.dark-mode .bottom{background:#151d2e;border-color:#263149;color:#e8ecf7}
+body.dark-mode .top{border-bottom-color:#263149}
+body.dark-mode .top nav{color:#b4bfd4}
+body.dark-mode .top nav a{color:inherit}
+body.dark-mode .ghost{background:#27324a;color:#e5eaff}
+body.dark-mode .hero{background:linear-gradient(120deg,#151b30,#202344)}
+body.dark-mode .hero p,body.dark-mode .heading p,body.dark-mode .tile p,body.dark-mode .course p,body.dark-mode .bottom p,body.dark-mode .bottom small{color:#a7b2c8}
+body.dark-mode .visual{background:#27264b}
+body.dark-mode .dash,body.dark-mode .float{background:#1b263b;color:#eaf0ff}
+body.dark-mode .progress{background:#263149}
+body.dark-mode .twins div{border-color:#34415d}
+body.dark-mode .twins b{color:#eaf0ff}
+body.dark-mode .stats div+div{border-color:#29354d}
+body.dark-mode .courses{background:#101827}
+body.dark-mode .tools input{background:#1a2539;border-color:#34415d;color:#eef2ff}
+body.dark-mode .tools button{background:#1a2539;border-color:#34415d;color:#c5cee0}
+body.dark-mode .inside footer{border-color:#2b3750;color:#aab5c9}
+body.dark-mode .cta{background:linear-gradient(110deg,#17172f,#342d79)}
+body.dark-mode .progress-panel{background:#1a2338;border-color:#303b59}
+body.dark-mode .progress-panel>small{color:#aab5c9}
+body.dark-mode .gamify-stats span{background:#202b43;border-color:#34415d;color:#d9d4ff}
+body.dark-mode .lesson-window{background:#151e30;color:#e8ecf7}
+body.dark-mode .lesson-layout aside{background:#1d2940}
+body.dark-mode .lesson-link{color:#b4bfd4}
+body.dark-mode .lesson-link.selected{background:#302d60;color:#d7d0ff}
+body.dark-mode .lesson-layout article>p,body.dark-mode .task p{color:#bac5d8}
+body.dark-mode .task,body.dark-mode .quiz-card{background:#202b43;border-color:#42406f}
+body.dark-mode .task b{color:#c8c0ff}
+body.dark-mode .quiz-option,body.dark-mode .lesson-nav button{background:#172238;border-color:#35435f;color:#e1e8f7}
+body.dark-mode .close{background:#29354c;color:#fff}
+body.dark-mode .lesson-progress,body.dark-mode .overall{background:#303b55}
+body.dark-mode .toast{background:#e8ecf7;color:#18213a}
+body.dark-mode .menu{color:#eef2ff}
+.theme-toggle{white-space:nowrap;cursor:pointer}
+@media(max-width:650px){.top>div .theme-toggle{display:inline-block;padding:8px 9px;font-size:10px}.top>div{gap:6px}.top>div .btn{padding:9px 10px;font-size:11px}}

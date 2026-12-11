@@ -1,4 +1,4 @@
-/* Egyptian Education: reliable course opening and resume */
+/* Egyptian Education: course resume labels without replacing click handlers */
 (function(){
  const buttons=[...document.querySelectorAll('.inside button[data-title]')];
  buttons.forEach(button=>{
@@ -14,8 +14,6 @@
   }
   if(last&&last.title===title&&course&&Number.isInteger(last.index)&&last.index>=0&&last.index<course.lessons.length&&!saved[title+'_'+last.index])next=last.index;
   button.textContent=next===0?'ابدأ التعلم ←':'استكمل من الدرس '+(next+1)+' ←';
-  /* Keep the original button in the DOM; replacing it breaks handlers attached by app.js. */
-  button.onclick=()=>{try{localStorage.setItem('ee_last_lesson',JSON.stringify({title,index:next}))}catch{};openCourse(title,next)};
  });
  const modal=document.querySelector('#lesson-modal');
  if(modal){
@@ -37,11 +35,12 @@
   button.setAttribute('aria-label',dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن');
   if(meta)meta.setAttribute('content',dark?'#0d1220':'#10172b');
  }
- let dark=localStorage.getItem('ee_theme')==='dark';
+ let dark=false;
+ try{dark=localStorage.getItem('ee_theme')==='dark'}catch{}
  applyTheme(dark);
  button.addEventListener('click',()=>{
   dark=!document.body.classList.contains('dark-mode');
-  localStorage.setItem('ee_theme',dark?'dark':'light');
+  try{localStorage.setItem('ee_theme',dark?'dark':'light')}catch{}
   applyTheme(dark);
  });
 })();

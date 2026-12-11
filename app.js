@@ -67,3 +67,68 @@ document.querySelector('#lesson-content').addEventListener('click',e=>{const lin
 document.querySelectorAll('.inside button').forEach(b=>b.onclick=()=>openCourse(b.dataset.title));
 document.querySelector('#login').onclick=()=>alert('ميزة حساب الطالب وتسجيل الدخول ستكون ضمن المرحلة التالية. حالياً يتم حفظ تقدمك على هذا الجهاز.');
 renderProgress();
+
+/* Gamification: quizzes, points and levels */
+const quizBank={
+ 'برمجة':[
+  {q:'ما اللغة المسؤولة عن بناء هيكل صفحة الويب؟',a:['HTML','CSS','Photoshop'],c:0},
+  {q:'أي وسم يُستخدم للعنوان الرئيسي؟',a:['<p>','<h1>','<img>'],c:1},
+  {q:'ما الخاصية التي تغيّر لون النص في CSS؟',a:['margin','padding','color'],c:2},
+  {q:'ما الوسم المستخدم لإنشاء رابط؟',a:['<a>','<ul>','<div>'],c:0}
+ ],
+ 'ذكاء اصطناعي':[
+  {q:'على ماذا تتعلم نماذج الذكاء الاصطناعي غالباً؟',a:['البيانات والأمثلة','الألوان فقط','حجم الشاشة'],c:0},
+  {q:'ما الذي يجعل الأمر الموجّه أوضح؟',a:['حذف السياق','تحديد المهمة والسياق','كتابة كلمة واحدة'],c:1},
+  {q:'ماذا تفعل عند ظهور معلومة مهمة من أداة ذكية؟',a:['تصدقها فوراً','تتجاهلها','تتحقق من مصدر موثوق'],c:2},
+  {q:'هل الذكاء الاصطناعي معصوم من الخطأ؟',a:['لا','نعم دائماً','فقط ليلاً'],c:0}
+ ],
+ 'تصميم':[
+  {q:'ما الهدف الأساسي من التصميم الجيد؟',a:['كثرة الزخارف','إيصال الرسالة بوضوح','استخدام ألوان كثيرة'],c:1},
+  {q:'لماذا نستخدم التباين؟',a:['لإخفاء النص','لتصغير الصور','لزيادة وضوح العناصر'],c:2},
+  {q:'كم عدد الخطوط المناسب غالباً في تصميم بسيط؟',a:['خط أو خطان','سبعة خطوط','بلا أي نص'],c:0},
+  {q:'أي صيغة مناسبة غالباً لصورة تصميم واضحة؟',a:['MP3','PNG','TXT'],c:1}
+ ],
+ 'لغات':[
+  {q:'ما معنى Hello؟',a:['وداعاً','شكراً','مرحباً'],c:2},
+  {q:'ما الفعل المناسب: I __ a student.',a:['am','is','are'],c:0},
+  {q:'أي كلمة تعني أين؟',a:['When','Where','Who'],c:1},
+  {q:'ما الترتيب الشائع للجملة الإنجليزية؟',a:['فعل ثم فاعل','مفعول ثم فعل','فاعل ثم فعل ثم بقية الجملة'],c:2}
+ ]
+};
+let quizSelection=null;
+function levelFor(points){return Math.floor(points/50)+1}
+function renderProgress(){
+ const total=courses.reduce((n,c)=>n+c.lessons.length,0);
+ const done=Object.values(saved).filter(Boolean).length;
+ const points=Number(localStorage.getItem('ee_points')||0);
+ let box=document.querySelector('#learning-progress');
+ if(!box){box=document.createElement('section');box.id='learning-progress';box.className='progress-panel';document.querySelector('#courses').insertBefore(box,document.querySelector('#courseGrid'))}
+ box.innerHTML='<div><div><small class="eyebrow">مسيرتك التعليمية</small><h3>تقدمك وإنجازاتك</h3></div><strong>'+done+' / '+total+' درس</strong></div><div class="overall"><i style="width:'+(total?done/total*100:0)+'%"></i></div><div class="gamify-stats"><span>⭐ '+points+' نقطة</span><span>🏅 المستوى '+levelFor(points)+'</span><span>🎯 '+(total?Math.round(done/total*100):0)+'% إنجاز</span></div><small>تقدمك ونقاطك محفوظة على هذا الجهاز.</small>';
+ courses.forEach(c=>{const card=cards.find(x=>x.dataset.name===c.title);if(card){const count=c.lessons.filter((_,i)=>saved[c.title+'_'+i]).length;const f=card.querySelector('footer');if(f)f.innerHTML='◷ '+c.lessons.length+' دروس <span>'+count+'/'+c.lessons.length+' مكتمل</span>'}})
+}
+renderLesson=function(){
+ const c=currentCourse,l=c.lessons[currentIndex],key=c.title+'_'+currentIndex,done=!!saved[key],pct=Math.round(c.lessons.filter((_,i)=>saved[c.title+'_'+i]).length/c.lessons.length*100);
+ const q=quizBank[c.cat][currentIndex%quizBank[c.cat].length];
+ const completedQuiz=!!JSON.parse(localStorage.getItem('ee_quiz_done')||'{}')[key];
+ document.querySelector('#lesson-content').innerHTML='<small class="eyebrow">'+c.cat+' · '+(currentIndex+1)+' من '+c.lessons.length+'</small><h2>'+c.title+'</h2><div class="lesson-layout"><aside><b>محتويات الكورس</b>'+c.lessons.map((x,i)=>'<button class="lesson-link '+(i===currentIndex?'selected':'')+'" data-i="'+i+'"><span>'+(saved[c.title+'_'+i]?'✓':'○')+'</span> '+(i+1)+'. '+x[0]+'</button>').join('')+'</aside><article><div class="lesson-progress"><i style="width:'+pct+'%"></i></div><h3>'+l[0]+'</h3><p>'+l[1]+'</p><div class="task"><b>✍️ طبّق بنفسك</b><p>'+l[2]+'</p></div><section class="quiz-card"><small class="eyebrow">اختبر فهمك · 10 نقاط</small><h3>'+q.q+'</h3>'+q.a.map((a,i)=>'<button class="quiz-option" data-answer="'+i+'">'+a.replaceAll('<','&lt;').replaceAll('>','&gt;')+'</button>').join('')+'<p class="quiz-feedback" id="quiz-feedback">'+(completedQuiz?'✓ اجتزت اختبار هذا الدرس وحصلت على نقاطه.':'اختر إجابة واحدة صحيحة لإكمال التحدي.')+'</p></section><button class="complete '+(done?'is-done':'')+'" id="mark" '+(!completedQuiz?'disabled':'')+'>'+(done?'✓ تم إكمال الدرس':completedQuiz?'علّم الدرس كمكتمل ✓':'أجب عن الاختبار أولاً')+'</button><div class="lesson-nav"><button id="prev" '+(currentIndex===0?'disabled':'')+'>→ السابق</button><button id="next" '+(currentIndex===c.lessons.length-1?'disabled':'')+'>الدرس التالي ←</button></div></article></div>';
+};
+document.querySelector('#lesson-content').addEventListener('click',e=>{
+ const option=e.target.closest('[data-answer]');if(!option||!currentCourse)return;
+ const key=currentCourse.title+'_'+currentIndex,q=quizBank[currentCourse.cat][currentIndex%quizBank[currentCourse.cat].length],feedback=document.querySelector('#quiz-feedback');
+ if(JSON.parse(localStorage.getItem('ee_quiz_done')||'{}')[key]){feedback.textContent='✓ تم احتساب نقاط هذا الاختبار مسبقاً.';return}
+ if(Number(option.dataset.answer)===q.c){
+  const done=JSON.parse(localStorage.getItem('ee_quiz_done')||'{}');done[key]=true;localStorage.setItem('ee_quiz_done',JSON.stringify(done));
+  localStorage.setItem('ee_points',String(Number(localStorage.getItem('ee_points')||0)+10));
+  feedback.textContent='🎉 إجابة صحيحة! حصلت على 10 نقاط.';renderProgress();renderLesson();
+ }else{feedback.textContent='❌ مش دي الإجابة الصحيحة. حاول مرة تانية!';}
+});
+/* PWA installation */
+let installPrompt=null;
+const installBtn=document.querySelector('#install-app');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false});
+installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true});
+window.addEventListener('appinstalled',()=>{installBtn.hidden=true;showToast('تم تثبيت Egyptian Education بنجاح')});
+const offlineLabel=document.querySelector('#offline-indicator');
+function updateNetwork(){const online=navigator.onLine;offlineLabel.textContent=online?'● متصل بالإنترنت':'● وضع عدم الاتصال — المحتوى المحفوظ متاح';offlineLabel.classList.toggle('is-offline',!online)}
+window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);updateNetwork();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}

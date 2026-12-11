@@ -109,7 +109,14 @@ document.querySelector('#course-sort').onchange=e=>{
 
 const modal=document.createElement('div');modal.className='lesson-modal';modal.id='lesson-modal';modal.innerHTML='<div class="lesson-window"><button class="close" aria-label="إغلاق">×</button><div id="lesson-content"></div></div>';document.body.appendChild(modal);
 let currentCourse=null,currentIndex=0;
-function openCourse(title,index=0){currentCourse=courses.find(c=>c.title===title);if(!currentCourse)return;currentIndex=index;renderLesson();modal.classList.add('visible');document.body.style.overflow='hidden'}
+function openCourse(title,index=0){
+ currentCourse=courses.find(c=>c.title===title);if(!currentCourse)return;currentIndex=index;
+ const history=JSON.parse(localStorage.getItem('ee_recent_lessons')||'[]');
+ const key=title+'_'+index;
+ const updated=[key,...history.filter(x=>x!==key)].slice(0,5);
+ localStorage.setItem('ee_recent_lessons',JSON.stringify(updated));
+ renderLesson();modal.classList.add('visible');document.body.style.overflow='hidden';renderProgress();
+}
 function renderLesson(){const c=currentCourse,l=c.lessons[currentIndex],key=c.title+'_'+currentIndex,done=!!saved[key];const pct=Math.round(c.lessons.filter((_,i)=>saved[c.title+'_'+i]).length/c.lessons.length*100);document.querySelector('#lesson-content').innerHTML='<small class="eyebrow">'+c.cat+' · '+(currentIndex+1)+' من '+c.lessons.length+'</small><h2>'+c.title+'</h2><div class="lesson-layout"><aside><b>محتويات الكورس</b>'+c.lessons.map((x,i)=>'<button class="lesson-link '+(i===currentIndex?'selected':'')+'" data-i="'+i+'"><span>'+(saved[c.title+'_'+i]?'✓':'○')+'</span> '+(i+1)+'. '+x[0]+'</button>').join('')+'</aside><article><div class="lesson-progress"><i style="width:'+pct+'%"></i></div><h3>'+l[0]+'</h3><p>'+l[1]+'</p><div class="task"><b>✍️ طبّق بنفسك</b><p>'+l[2]+'</p></div><button class="complete '+(done?'is-done':'')+'" id="mark">'+(done?'✓ تم إكمال الدرس':'علّم الدرس كمكتمل ✓')+'</button><div class="lesson-nav"><button id="prev" '+(currentIndex===0?'disabled':'')+'>→ السابق</button><button id="next" '+(currentIndex===c.lessons.length-1?'disabled':'')+'>الدرس التالي ←</button></div></article></div>';}
 modal.querySelector('.close').onclick=()=>{modal.classList.remove('visible');document.body.style.overflow=''};
 modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('visible');document.body.style.overflow=''}});
@@ -216,6 +223,14 @@ function renderProgress(){
   ['🏆','صانع الإنجاز','إكمال 20 درساً',done>=20]
  ];
  dashboard.innerHTML='<div class="student-dashboard-head"><div><small class="eyebrow">مساحة الطالب</small><h2>أهلاً بيك في رحلتك التعليمية 👋</h2><p>تابع تقدمك، وواصل من آخر نقطة وصلت لها.</p></div><a class="btn" href="#courses">استكشف الكورسات ←</a></div><div class="student-overview"><article class="student-stat"><span>📘</span><b>'+done+'/'+total+'</b><small>درس مكتمل</small></article><article class="student-stat"><span>⭐</span><b>'+points+'</b><small>نقطة</small></article><article class="student-stat"><span>🏅</span><b>'+levelFor(points)+'</b><small>مستواك الحالي</small></article><article class="student-stat"><span>🎯</span><b>'+pct+'%</b><small>نسبة الإنجاز</small></article></div><div class="student-lower"><article class="student-resume"><div><small class="eyebrow">واصل التعلم</small><h3>'+(done?'خطوتك التعليمية التالية':'ابدأ أول رحلة تعليمية')+'</h3><p>'+nextCourse.title+' · '+(nextIndex<0?'الكورس مكتمل':'الدرس '+(nextIndex+1)+' من '+nextCourse.lessons.length)+'</p></div><button class="btn" id="resume-learning">ابدأ الآن ←</button></article><article class="daily-challenge"><small class="eyebrow">تحدي اليوم</small><h3>🗓️ '+(dailyDone?'أحسنت! أنجزت تحدي اليوم':'اجتز اختبار درس واحد')+'</h3><p>'+(dailyDone?'ارجع بكرة لتحدٍ جديد واحصل على نقاط إضافية.':'أجب عن سؤال درس واحد بشكل صحيح لتسجيل إنجازك اليومي.')+'</p><span class="challenge-status">'+(dailyDone?'✓ مكتمل':'مكافأة التحدي: 10 نقاط')+'</span></article></div><div class="achievement-head"><div><small class="eyebrow">إنجازاتك</small><h3>الشارات التي حصلت عليها</h3></div><span>'+badgeData.filter(x=>x[3]).length+' / '+badgeData.length+' شارات</span></div><div class="achievement-grid">'+badgeData.map(x=>'<article class="achievement '+(x[3]?'unlocked':'locked')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small><em>'+(x[3]?'تم الفتح ✓':'لم تُفتح بعد')+'</em></article>').join('')+'</div>';
+ const favKeys=JSON.parse(localStorage.getItem('ee_favorite_lessons')||'[]');
+ const recentKeys=JSON.parse(localStorage.getItem('ee_recent_lessons')||'[]');
+ const notesCount=Object.values(JSON.parse(localStorage.getItem('ee_lesson_notes')||'{}')).filter(v=>String(v).trim()).length;
+ const resolveLesson=k=>{const parts=k.split('_');const idx=Number(parts.pop());const title=parts.join('_');const course=courses.find(x=>x.title===title);return course&&course.lessons[idx]?{course,index:idx,title:course.lessons[idx][0]}:null};
+ const recentItems=recentKeys.map(resolveLesson).filter(Boolean);
+ const favItems=favKeys.map(resolveLesson).filter(Boolean);
+ dashboard.insertAdjacentHTML('beforeend','<div class="student-tools-grid"><article class="student-tool-panel"><div class="student-tool-heading"><h3>🕘 آخر ما تعلمته</h3><span>'+recentItems.length+' عناصر</span></div>'+(recentItems.length?recentItems.map(x=>'<button class="saved-lesson-link" data-open-course="'+x.course.title.replaceAll('"','&quot;')+'" data-open-index="'+x.index+'"><span>'+x.course.title+'</span><b>'+x.title+' ←</b></button>').join(''):'<p class="empty-learning">ستظهر هنا الدروس التي تفتحها.</p>')+'</article><article class="student-tool-panel"><div class="student-tool-heading"><h3>⭐ دروسي المفضلة</h3><span>'+favItems.length+' درس</span></div>'+(favItems.length?favItems.map(x=>'<button class="saved-lesson-link" data-open-course="'+x.course.title.replaceAll('"','&quot;')+'" data-open-index="'+x.index+'"><span>'+x.course.title+'</span><b>'+x.title+' ←</b></button>').join(''):'<p class="empty-learning">أضف الدروس للمفضلة من داخل الدرس.</p>')+'<small class="notes-count">📝 لديك '+notesCount+' ملاحظة محفوظة.</small></article></div>');
+ dashboard.querySelectorAll('[data-open-course]').forEach(btn=>btn.onclick=()=>openCourse(btn.dataset.openCourse,Number(btn.dataset.openIndex)));
  dashboard.querySelector('#resume-learning').onclick=()=>openCourse(nextCourse.title,Math.max(0,nextIndex));
  courses.forEach(c=>{const card=cards.find(x=>x.dataset.name===c.title);if(card){const count=c.lessons.filter((_,i)=>saved[c.title+'_'+i]).length;const f=card.querySelector('footer');if(f)f.innerHTML='◷ '+c.lessons.length+' دروس <span>'+count+'/'+c.lessons.length+' مكتمل</span>'}});
  apply();
@@ -224,9 +239,17 @@ renderLesson=function(){
  const c=currentCourse,l=c.lessons[currentIndex],key=c.title+'_'+currentIndex,done=!!saved[key],pct=Math.round(c.lessons.filter((_,i)=>saved[c.title+'_'+i]).length/c.lessons.length*100);
  const q=getLessonQuiz(c,currentIndex);
  const completedQuiz=!!JSON.parse(localStorage.getItem('ee_quiz_done')||'{}')[key];
- document.querySelector('#lesson-content').innerHTML='<small class="eyebrow">'+c.cat+' · '+(currentIndex+1)+' من '+c.lessons.length+'</small><h2>'+c.title+'</h2><div class="lesson-layout"><aside><b>محتويات الكورس</b>'+c.lessons.map((x,i)=>'<button class="lesson-link '+(i===currentIndex?'selected':'')+'" data-i="'+i+'"><span>'+(saved[c.title+'_'+i]?'✓':'○')+'</span> '+(i+1)+'. '+x[0]+'</button>').join('')+'</aside><article><div class="lesson-progress"><i style="width:'+pct+'%"></i></div><h3>'+l[0]+'</h3><p>'+l[1]+'</p><div class="task"><b>✍️ طبّق بنفسك</b><p>'+l[2]+'</p></div><section class="quiz-card"><small class="eyebrow">اختبر فهمك · 10 نقاط</small><h3>'+q.q+'</h3>'+q.a.map((a,i)=>'<button class="quiz-option" data-answer="'+i+'">'+a.replaceAll('<','&lt;').replaceAll('>','&gt;')+'</button>').join('')+'<p class="quiz-feedback" id="quiz-feedback">'+(completedQuiz?'✓ اجتزت اختبار هذا الدرس وحصلت على نقاطه.':'اختر إجابة واحدة صحيحة لإكمال التحدي.')+'</p></section><button class="complete '+(done?'is-done':'')+'" id="mark" '+(!completedQuiz?'disabled':'')+'>'+(done?'✓ تم إكمال الدرس':completedQuiz?'علّم الدرس كمكتمل ✓':'أجب عن الاختبار أولاً')+'</button><div class="lesson-nav"><button id="prev" '+(currentIndex===0?'disabled':'')+'>→ السابق</button><button id="next" '+(currentIndex===c.lessons.length-1?'disabled':'')+'>الدرس التالي ←</button></div></article></div>';
+ const favorites=JSON.parse(localStorage.getItem('ee_favorite_lessons')||'[]');
+ const notes=JSON.parse(localStorage.getItem('ee_lesson_notes')||'{}');
+ const favorite=favorites.includes(key);
+ document.querySelector('#lesson-content').innerHTML='<small class="eyebrow">'+c.cat+' · '+(currentIndex+1)+' من '+c.lessons.length+'</small><div class="lesson-title-row"><h2>'+c.title+'</h2><button id="favorite-lesson" class="favorite-lesson '+(favorite?'is-favorite':'')+'" aria-pressed="'+favorite+'">'+(favorite?'★ محفوظ في المفضلة':'☆ أضف للمفضلة')+'</button></div><div class="lesson-layout"><aside><b>محتويات الكورس</b>'+c.lessons.map((x,i)=>'<button class="lesson-link '+(i===currentIndex?'selected':'')+'" data-i="'+i+'"><span>'+(saved[c.title+'_'+i]?'✓':'○')+'</span> '+(i+1)+'. '+x[0]+'</button>').join('')+'</aside><article><div class="lesson-progress"><i style="width:'+pct+'%"></i></div><h3>'+l[0]+'</h3><p>'+l[1]+'</p><div class="task"><b>✍️ طبّق بنفسك</b><p>'+l[2]+'</p></div><section class="lesson-notes"><label for="lesson-note">📝 ملاحظاتي على الدرس</label><textarea id="lesson-note" rows="4" placeholder="اكتب ملخصك أو أسئلتك هنا...">'+(notes[key]||'')+'</textarea><small>يتم حفظ ملاحظاتك تلقائياً على هذا الجهاز.</small></section><section class="quiz-card"><small class="eyebrow">اختبر فهمك · 10 نقاط</small><h3>'+q.q+'</h3>'+q.a.map((a,i)=>'<button class="quiz-option" data-answer="'+i+'">'+a.replaceAll('<','&lt;').replaceAll('>','&gt;')+'</button>').join('')+'<p class="quiz-feedback" id="quiz-feedback">'+(completedQuiz?'✓ اجتزت اختبار هذا الدرس وحصلت على نقاطه.':'اختر إجابة واحدة صحيحة لإكمال التحدي.')+'</p></section><button class="complete '+(done?'is-done':'')+'" id="mark" '+(!completedQuiz?'disabled':'')+'>'+(done?'✓ تم إكمال الدرس':completedQuiz?'علّم الدرس كمكتمل ✓':'أجب عن الاختبار أولاً')+'</button><div class="lesson-nav"><button id="prev" '+(currentIndex===0?'disabled':'')+'>→ السابق</button><button id="next" '+(currentIndex===c.lessons.length-1?'disabled':'')+'>الدرس التالي ←</button></div></article></div>';
 };
 document.querySelector('#lesson-content').addEventListener('click',e=>{
+ if(e.target.id==='favorite-lesson'){
+  const key=currentCourse.title+'_'+currentIndex;const items=JSON.parse(localStorage.getItem('ee_favorite_lessons')||'[]');
+  const next=items.includes(key)?items.filter(x=>x!==key):[key,...items];
+  localStorage.setItem('ee_favorite_lessons',JSON.stringify(next));renderLesson();renderProgress();return;
+ }
  const option=e.target.closest('[data-answer]');if(!option||!currentCourse)return;
  const key=currentCourse.title+'_'+currentIndex,q=getLessonQuiz(currentCourse,currentIndex),feedback=document.querySelector('#quiz-feedback');
  if(JSON.parse(localStorage.getItem('ee_quiz_done')||'{}')[key]){feedback.textContent='✓ تم احتساب نقاط هذا الاختبار مسبقاً.';return}
@@ -236,6 +259,12 @@ document.querySelector('#lesson-content').addEventListener('click',e=>{
   localStorage.setItem('ee_daily_done',new Date().toLocaleDateString('en-CA'));
   feedback.textContent='🎉 إجابة صحيحة! حصلت على 10 نقاط.';renderProgress();renderLesson();
  }else{feedback.textContent='❌ مش دي الإجابة الصحيحة. حاول مرة تانية!';}
+});
+document.querySelector('#lesson-content').addEventListener('input',e=>{
+ if(e.target.id!=='lesson-note'||!currentCourse)return;
+ const key=currentCourse.title+'_'+currentIndex;const notes=JSON.parse(localStorage.getItem('ee_lesson_notes')||'{}');
+ notes[key]=e.target.value;localStorage.setItem('ee_lesson_notes',JSON.stringify(notes));
+ const status=document.querySelector('#notes-saved');if(status)status.textContent='تم الحفظ';
 });
 function showToast(message){const toast=document.querySelector('#toast');if(!toast)return;toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600)}
 /* PWA installation */

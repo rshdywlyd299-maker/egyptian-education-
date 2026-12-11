@@ -27,3 +27,23 @@
   });
  }
 })();
+
+/* Persistent light/dark theme */
+(function(){
+ const button=document.querySelector('#theme-toggle');
+ if(!button)return;
+ const meta=document.querySelector('meta[name="theme-color"]');
+ function applyTheme(dark){
+  document.body.classList.toggle('dark-mode',dark);
+  button.textContent=dark?'☀️ الوضع الفاتح':'🌙 الوضع الليلي';
+  button.setAttribute('aria-label',dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن');
+  if(meta)meta.setAttribute('content',dark?'#0d1220':'#10172b');
+ }
+ let dark=localStorage.getItem('ee_theme')==='dark';
+ applyTheme(dark);
+ button.addEventListener('click',()=>{
+  dark=!document.body.classList.contains('dark-mode');
+  localStorage.setItem('ee_theme',dark?'dark':'light');
+  applyTheme(dark);
+ });
+})();

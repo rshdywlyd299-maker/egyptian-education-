@@ -1,5 +1,5 @@
-const CACHE='egyptian-education-v5';
-const CORE=['./','./index.html','./style.css','./app.js','./enhancements.js','./manifest.json','./icon.svg'];
+const CACHE='egyptian-education-v6';
+const CORE=['./','./index.html','./style.css','./app.js','./enhancements.js','./auth.js','./manifest.json','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
 });

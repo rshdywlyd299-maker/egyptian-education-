@@ -77,9 +77,35 @@ function renderProgress(){
  box.innerHTML='<div><div><small class="eyebrow">مسيرتك التعليمية</small><h3>تقدمك في التعلم</h3></div><strong>'+done+' / '+total+' درس</strong></div><div class="overall"><i style="width:'+(total?done/total*100:0)+'%"></i></div><small>يتم حفظ تقدمك على هذا الجهاز تلقائياً.</small>';
  courses.forEach(c=>{const card=cards.find(x=>x.dataset.name===c.title);if(card){const count=c.lessons.filter((_,i)=>saved[c.title+'_'+i]).length;const f=card.querySelector('footer');if(f)f.innerHTML='◷ '+c.lessons.length+' دروس <span>'+count+'/'+c.lessons.length+' مكتمل</span>'}})
 }
-function apply(){let n=0;cards.forEach(c=>{let ok=(active==='الكل'||c.dataset.cat===active)&&c.dataset.name.toLowerCase().includes(search.value.trim().toLowerCase());c.hidden=!ok;if(ok)n++});document.querySelector('#empty').hidden=n!==0}
+let courseProgressFilter='الكل';
+const toolsBar=document.querySelector('.tools');
+const courseTools=document.createElement('div');
+courseTools.className='course-extra-tools';
+courseTools.innerHTML='<label class="course-count" id="course-count">عرض كل الكورسات</label><select id="course-progress-filter" aria-label="تصفية حسب التقدم"><option value="الكل">كل الحالات</option><option value="لم أبدأ">لم أبدأ</option><option value="قيد التعلم">قيد التعلم</option><option value="مكتمل">مكتمل</option></select><select id="course-sort" aria-label="ترتيب الكورسات"><option value="default">الترتيب الافتراضي</option><option value="name">الاسم أبجدياً</option><option value="lessons">الأطول أولاً</option></select>';
+toolsBar.appendChild(courseTools);
+function apply(){
+ let n=0;
+ cards.forEach(c=>{
+  const course=courses.find(x=>x.title===c.dataset.name);
+  const completed=course?course.lessons.filter((_,i)=>saved[course.title+'_'+i]).length:0;
+  const status=course&&completed===course.lessons.length?'مكتمل':completed?'قيد التعلم':'لم أبدأ';
+  const ok=(active==='الكل'||c.dataset.cat===active)&&c.dataset.name.toLowerCase().includes(search.value.trim().toLowerCase())&&(courseProgressFilter==='الكل'||status===courseProgressFilter);
+  c.hidden=!ok;if(ok)n++;
+ });
+ document.querySelector('#empty').hidden=n!==0;
+ document.querySelector('#course-count').textContent='عرض '+n+' من '+cards.length+' كورسات';
+}
 document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.cat;apply()});
 search.oninput=apply;
+document.querySelector('#course-progress-filter').onchange=e=>{courseProgressFilter=e.target.value;apply()};
+document.querySelector('#course-sort').onchange=e=>{
+ const grid=document.querySelector('#courseGrid');
+ const sorted=[...cards];
+ if(e.target.value==='name')sorted.sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name,'ar'));
+ if(e.target.value==='lessons')sorted.sort((a,b)=>{const ca=courses.find(x=>x.title===a.dataset.name),cb=courses.find(x=>x.title===b.dataset.name);return cb.lessons.length-ca.lessons.length});
+ sorted.forEach(card=>grid.appendChild(card));
+};
+
 
 const modal=document.createElement('div');modal.className='lesson-modal';modal.id='lesson-modal';modal.innerHTML='<div class="lesson-window"><button class="close" aria-label="إغلاق">×</button><div id="lesson-content"></div></div>';document.body.appendChild(modal);
 let currentCourse=null,currentIndex=0;
@@ -166,10 +192,33 @@ function renderProgress(){
  const total=courses.reduce((n,c)=>n+c.lessons.length,0);
  const done=Object.values(saved).filter(Boolean).length;
  const points=Number(localStorage.getItem('ee_points')||0);
+ const quizDone=Object.values(JSON.parse(localStorage.getItem('ee_quiz_done')||'{}')).filter(Boolean).length;
+ const completedCourses=courses.filter(c=>c.lessons.every((_,i)=>saved[c.title+'_'+i])).length;
+ const pct=total?Math.round(done/total*100):0;
  let box=document.querySelector('#learning-progress');
  if(!box){box=document.createElement('section');box.id='learning-progress';box.className='progress-panel';document.querySelector('#courses').insertBefore(box,document.querySelector('#courseGrid'))}
- box.innerHTML='<div><div><small class="eyebrow">مسيرتك التعليمية</small><h3>تقدمك وإنجازاتك</h3></div><strong>'+done+' / '+total+' درس</strong></div><div class="overall"><i style="width:'+(total?done/total*100:0)+'%"></i></div><div class="gamify-stats"><span>⭐ '+points+' نقطة</span><span>🏅 المستوى '+levelFor(points)+'</span><span>🎯 '+(total?Math.round(done/total*100):0)+'% إنجاز</span></div><small>تقدمك ونقاطك محفوظة على هذا الجهاز.</small>';
- courses.forEach(c=>{const card=cards.find(x=>x.dataset.name===c.title);if(card){const count=c.lessons.filter((_,i)=>saved[c.title+'_'+i]).length;const f=card.querySelector('footer');if(f)f.innerHTML='◷ '+c.lessons.length+' دروس <span>'+count+'/'+c.lessons.length+' مكتمل</span>'}})
+ box.innerHTML='<div><div><small class="eyebrow">مسيرتك التعليمية</small><h3>تقدمك وإنجازاتك</h3></div><strong>'+done+' / '+total+' درس</strong></div><div class="overall"><i style="width:'+pct+'%"></i></div><div class="gamify-stats"><span>⭐ '+points+' نقطة</span><span>🏅 المستوى '+levelFor(points)+'</span><span>🎯 '+pct+'% إنجاز</span><span>📝 '+quizDone+' اختبار ناجح</span></div><small>تقدمك ونقاطك محفوظة على هذا الجهاز.</small>';
+ let dashboard=document.querySelector('#student-dashboard');
+ if(!dashboard){
+  dashboard=document.createElement('section');dashboard.id='student-dashboard';dashboard.className='student-dashboard section';
+  const stats=document.querySelector('.stats');stats.insertAdjacentElement('afterend',dashboard);
+ }
+ const nextCourse=courses.find(c=>c.lessons.some((_,i)=>!saved[c.title+'_'+i]))||courses[0];
+ const nextIndex=nextCourse.lessons.findIndex((_,i)=>!saved[nextCourse.title+'_'+i]);
+ const dailyKey=new Date().toLocaleDateString('en-CA');
+ const dailyDone=localStorage.getItem('ee_daily_done')===dailyKey;
+ const badgeData=[
+  ['🌱','بداية قوية','إكمال أول درس',done>=1],
+  ['📚','متعلم نشيط','إكمال 5 دروس',done>=5],
+  ['🏁','إنجاز كورس','إكمال كورس كامل',completedCourses>=1],
+  ['⭐','جامع النقاط','جمع 100 نقطة',points>=100],
+  ['🧠','خبير الاختبارات','اجتياز 10 اختبارات',quizDone>=10],
+  ['🏆','صانع الإنجاز','إكمال 20 درساً',done>=20]
+ ];
+ dashboard.innerHTML='<div class="student-dashboard-head"><div><small class="eyebrow">مساحة الطالب</small><h2>أهلاً بيك في رحلتك التعليمية 👋</h2><p>تابع تقدمك، وواصل من آخر نقطة وصلت لها.</p></div><a class="btn" href="#courses">استكشف الكورسات ←</a></div><div class="student-overview"><article class="student-stat"><span>📘</span><b>'+done+'/'+total+'</b><small>درس مكتمل</small></article><article class="student-stat"><span>⭐</span><b>'+points+'</b><small>نقطة</small></article><article class="student-stat"><span>🏅</span><b>'+levelFor(points)+'</b><small>مستواك الحالي</small></article><article class="student-stat"><span>🎯</span><b>'+pct+'%</b><small>نسبة الإنجاز</small></article></div><div class="student-lower"><article class="student-resume"><div><small class="eyebrow">واصل التعلم</small><h3>'+(done?'خطوتك التعليمية التالية':'ابدأ أول رحلة تعليمية')+'</h3><p>'+nextCourse.title+' · '+(nextIndex<0?'الكورس مكتمل':'الدرس '+(nextIndex+1)+' من '+nextCourse.lessons.length)+'</p></div><button class="btn" id="resume-learning">ابدأ الآن ←</button></article><article class="daily-challenge"><small class="eyebrow">تحدي اليوم</small><h3>🗓️ '+(dailyDone?'أحسنت! أنجزت تحدي اليوم':'اجتز اختبار درس واحد')+'</h3><p>'+(dailyDone?'ارجع بكرة لتحدٍ جديد واحصل على نقاط إضافية.':'أجب عن سؤال درس واحد بشكل صحيح لتسجيل إنجازك اليومي.')+'</p><span class="challenge-status">'+(dailyDone?'✓ مكتمل':'مكافأة التحدي: 10 نقاط')+'</span></article></div><div class="achievement-head"><div><small class="eyebrow">إنجازاتك</small><h3>الشارات التي حصلت عليها</h3></div><span>'+badgeData.filter(x=>x[3]).length+' / '+badgeData.length+' شارات</span></div><div class="achievement-grid">'+badgeData.map(x=>'<article class="achievement '+(x[3]?'unlocked':'locked')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small><em>'+(x[3]?'تم الفتح ✓':'لم تُفتح بعد')+'</em></article>').join('')+'</div>';
+ dashboard.querySelector('#resume-learning').onclick=()=>openCourse(nextCourse.title,Math.max(0,nextIndex));
+ courses.forEach(c=>{const card=cards.find(x=>x.dataset.name===c.title);if(card){const count=c.lessons.filter((_,i)=>saved[c.title+'_'+i]).length;const f=card.querySelector('footer');if(f)f.innerHTML='◷ '+c.lessons.length+' دروس <span>'+count+'/'+c.lessons.length+' مكتمل</span>'}});
+ apply();
 }
 renderLesson=function(){
  const c=currentCourse,l=c.lessons[currentIndex],key=c.title+'_'+currentIndex,done=!!saved[key],pct=Math.round(c.lessons.filter((_,i)=>saved[c.title+'_'+i]).length/c.lessons.length*100);
@@ -184,6 +233,7 @@ document.querySelector('#lesson-content').addEventListener('click',e=>{
  if(Number(option.dataset.answer)===q.c){
   const done=JSON.parse(localStorage.getItem('ee_quiz_done')||'{}');done[key]=true;localStorage.setItem('ee_quiz_done',JSON.stringify(done));
   localStorage.setItem('ee_points',String(Number(localStorage.getItem('ee_points')||0)+10));
+  localStorage.setItem('ee_daily_done',new Date().toLocaleDateString('en-CA'));
   feedback.textContent='🎉 إجابة صحيحة! حصلت على 10 نقاط.';renderProgress();renderLesson();
  }else{feedback.textContent='❌ مش دي الإجابة الصحيحة. حاول مرة تانية!';}
 });

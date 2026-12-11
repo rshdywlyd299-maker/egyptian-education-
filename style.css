@@ -71,3 +71,26 @@ body.dark-mode .course{background:#151d2e;border-color:#263149}
 body.dark-mode .tools input{background:#1b263b;border-color:#34415d;color:#e8ecf7}
 body.dark-mode .tools button{background:#1b263b;border-color:#34415d;color:#c4cce0}
 body.dark-mode .tools button.active{background:#6959e8;color:#fff}
+
+/* Student dashboard, achievements and enhanced course discovery */
+.student-dashboard{padding-top:54px;padding-bottom:54px;background:linear-gradient(145deg,#f1f0ff,#fbfbff)}
+.student-dashboard-head,.achievement-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.student-dashboard-head h2{font-size:25px;margin:7px 0}.student-dashboard-head p{font-size:12px;color:#7d879b;margin:0}
+.student-overview{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:24px 0}
+.student-stat{background:#fff;border:1px solid #e9e7f8;border-radius:14px;padding:17px;display:grid;gap:4px}
+.student-stat span{font-size:20px}.student-stat b{font-size:23px;color:#6254d7}.student-stat small{font-size:10px;color:#8791a5}
+.student-lower{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.student-resume,.daily-challenge{background:#fff;border:1px solid #e9e7f8;border-radius:15px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.student-resume h3,.daily-challenge h3{font-size:15px;margin:6px 0}.student-resume p,.daily-challenge p{font-size:11px;color:#8791a5;line-height:1.8;margin:0}
+.daily-challenge{display:block;background:linear-gradient(135deg,#fff,#f5f3ff)}.challenge-status{display:inline-block;margin-top:10px;color:#6656d7;font-size:10px;font-weight:900}
+.achievement-head{margin:28px 0 13px}.achievement-head h3{font-size:16px;margin:5px 0}.achievement-head>span{font-size:11px;color:#7e879a}
+.achievement-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.achievement{background:#fff;border:1px solid #e9e7f8;border-radius:13px;padding:13px 9px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+.achievement>span{font-size:25px;filter:grayscale(1)}.achievement b{font-size:11px}.achievement small,.achievement em{font-size:9px;color:#929bad;font-style:normal}.achievement.unlocked{border-color:#d9d2ff;background:#fff}.achievement.unlocked>span{filter:none}.achievement.unlocked em{color:#26966d;font-weight:800}.achievement.locked{opacity:.65}
+.course-extra-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.course-extra-tools select{border:1px solid #e8eaf2;border-radius:9px;padding:10px;background:#fff;color:#657089;font:11px Cairo}.course-count{font-size:10px;color:#8992a6;white-space:nowrap}
+body.dark-mode .student-dashboard{background:linear-gradient(145deg,#121a2d,#1a203a)}
+body.dark-mode .student-stat,body.dark-mode .student-resume,body.dark-mode .daily-challenge,body.dark-mode .achievement{background:#1a263b;border-color:#303c59;color:#e8ecf7}
+body.dark-mode .student-dashboard-head p,body.dark-mode .student-resume p,body.dark-mode .daily-challenge p,body.dark-mode .student-stat small,body.dark-mode .achievement small,body.dark-mode .achievement em{color:#aab5c9}
+body.dark-mode .course-extra-tools select{background:#1b263b;border-color:#34415d;color:#e8ecf7}
+@media(max-width:800px){.achievement-grid{grid-template-columns:repeat(3,1fr)}.student-overview{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.student-dashboard{padding:38px 6%}.student-dashboard-head{align-items:flex-start;flex-direction:column}.student-dashboard-head h2{font-size:20px}.student-overview{gap:8px}.student-stat{padding:13px}.student-stat b{font-size:20px}.student-lower{grid-template-columns:1fr}.student-resume{align-items:flex-start;flex-direction:column}.achievement-grid{grid-template-columns:repeat(2,1fr)}.course-extra-tools{width:100%}.course-extra-tools select{flex:1;min-width:120px}.course-count{width:100%}}

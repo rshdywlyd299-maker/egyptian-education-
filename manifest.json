@@ -1,0 +1,21 @@
+{
+  "name": "Egyptian Education",
+  "short_name": "Egyptian Edu",
+  "description": "منصة تعليمية عربية للتعلم والاختبارات دون اتصال بعد أول زيارة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#10172b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

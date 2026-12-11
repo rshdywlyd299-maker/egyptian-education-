@@ -101,3 +101,10 @@ body.dark-mode .course-extra-tools select{background:#1b263b;border-color:#34415
 
 
 .account-profile{display:none;align-items:center;gap:7px}.account-profile.show{display:inline-flex}.account-profile button{font-family:inherit}@media(max-width:760px){.account-profile{gap:4px}.account-profile button{padding:7px 8px;font-size:12px}}
+
+/* Clear, visible student-account entry point */
+.account-entry{font-weight:800!important;border-color:#635bff!important;color:#635bff!important}
+.account-entry:hover{background:#635bff!important;color:#fff!important}
+.account-profile.show{display:inline-flex!important}
+.account-modal{z-index:99999!important}
+.account-card{max-height:90vh;overflow:auto}

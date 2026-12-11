@@ -95,6 +95,26 @@ renderProgress();
 
 /* Gamification: quizzes, points and levels */
 const quizBank={
+ 'أساسيات HTML و CSS':[
+  {q:'ما اللغة المستخدمة لبناء هيكل صفحة الويب؟',a:['HTML','Python','SQL'],c:0},
+  {q:'أي وسم يُستخدم لإنشاء عنوان رئيسي؟',a:['<p>','<h1>','<img>'],c:1},
+  {q:'أي وسم يُستخدم لإضافة رابط؟',a:['<a>','<ul>','<br>'],c:0},
+  {q:'ما الخاصية التي تغيّر لون النص في CSS؟',a:['margin','padding','color'],c:2},
+  {q:'كيف نربط ملف CSS خارجي بصفحة HTML؟',a:['باستخدام وسم link','باستخدام وسم img','باستخدام وسم title'],c:0},
+  {q:'ما الفرق بين margin وpadding؟',a:['لا يوجد فرق','margin خارج العنصر وpadding داخله','padding خارج العنصر وmargin داخله'],c:1}
+ ],
+ 'تعلم Python من الصفر':[
+  {q:'أي أمر يطبع نصاً على الشاشة في Python؟',a:['echo()','print()','writeLine()'],c:1},
+  {q:'كيف تنشئ متغيراً باسم age وقيمته 16؟',a:['age = 16','int age(16)','let age := 16'],c:0},
+  {q:'أي نوع بيانات يناسب النصوص في Python؟',a:['int','str','bool'],c:1},
+  {q:'ما الكلمة المستخدمة لبدء شرط في Python؟',a:['when','if','check'],c:1}
+ ],
+ 'JavaScript وتفاعل المواقع':[
+  {q:'أي كلمة تُستخدم لتعريف متغير ثابت في JavaScript؟',a:['const','print','define'],c:0},
+  {q:'أي رمز يُستخدم غالباً لاستدعاء دالة؟',a:['{}','()','[]'],c:1},
+  {q:'ما الحدث الشائع عند الضغط على زر؟',a:['hover','click','loadtext'],c:1},
+  {q:'ما المقصود بـ DOM؟',a:['نموذج كائنات المستند','قاعدة بيانات','لغة تنسيق'],c:0}
+ ],
  'برمجة':[
   {q:'ما اللغة المسؤولة عن بناء هيكل صفحة الويب؟',a:['HTML','CSS','Photoshop'],c:0},
   {q:'أي وسم يُستخدم للعنوان الرئيسي؟',a:['<p>','<h1>','<img>'],c:1},
@@ -120,6 +140,11 @@ const quizBank={
   {q:'ما الترتيب الشائع للجملة الإنجليزية؟',a:['فعل ثم فاعل','مفعول ثم فعل','فاعل ثم فعل ثم بقية الجملة'],c:2}
  ]
 };
+function getLessonQuiz(course,index){
+ const bank=quizBank[course.title]||quizBank[course.cat];
+ return bank[index%bank.length];
+}
+
 let quizSelection=null;
 function levelFor(points){return Math.floor(points/50)+1}
 function renderProgress(){
@@ -133,13 +158,13 @@ function renderProgress(){
 }
 renderLesson=function(){
  const c=currentCourse,l=c.lessons[currentIndex],key=c.title+'_'+currentIndex,done=!!saved[key],pct=Math.round(c.lessons.filter((_,i)=>saved[c.title+'_'+i]).length/c.lessons.length*100);
- const q=quizBank[c.cat][currentIndex%quizBank[c.cat].length];
+ const q=getLessonQuiz(c,currentIndex);
  const completedQuiz=!!JSON.parse(localStorage.getItem('ee_quiz_done')||'{}')[key];
  document.querySelector('#lesson-content').innerHTML='<small class="eyebrow">'+c.cat+' · '+(currentIndex+1)+' من '+c.lessons.length+'</small><h2>'+c.title+'</h2><div class="lesson-layout"><aside><b>محتويات الكورس</b>'+c.lessons.map((x,i)=>'<button class="lesson-link '+(i===currentIndex?'selected':'')+'" data-i="'+i+'"><span>'+(saved[c.title+'_'+i]?'✓':'○')+'</span> '+(i+1)+'. '+x[0]+'</button>').join('')+'</aside><article><div class="lesson-progress"><i style="width:'+pct+'%"></i></div><h3>'+l[0]+'</h3><p>'+l[1]+'</p><div class="task"><b>✍️ طبّق بنفسك</b><p>'+l[2]+'</p></div><section class="quiz-card"><small class="eyebrow">اختبر فهمك · 10 نقاط</small><h3>'+q.q+'</h3>'+q.a.map((a,i)=>'<button class="quiz-option" data-answer="'+i+'">'+a.replaceAll('<','&lt;').replaceAll('>','&gt;')+'</button>').join('')+'<p class="quiz-feedback" id="quiz-feedback">'+(completedQuiz?'✓ اجتزت اختبار هذا الدرس وحصلت على نقاطه.':'اختر إجابة واحدة صحيحة لإكمال التحدي.')+'</p></section><button class="complete '+(done?'is-done':'')+'" id="mark" '+(!completedQuiz?'disabled':'')+'>'+(done?'✓ تم إكمال الدرس':completedQuiz?'علّم الدرس كمكتمل ✓':'أجب عن الاختبار أولاً')+'</button><div class="lesson-nav"><button id="prev" '+(currentIndex===0?'disabled':'')+'>→ السابق</button><button id="next" '+(currentIndex===c.lessons.length-1?'disabled':'')+'>الدرس التالي ←</button></div></article></div>';
 };
 document.querySelector('#lesson-content').addEventListener('click',e=>{
  const option=e.target.closest('[data-answer]');if(!option||!currentCourse)return;
- const key=currentCourse.title+'_'+currentIndex,q=quizBank[currentCourse.cat][currentIndex%quizBank[currentCourse.cat].length],feedback=document.querySelector('#quiz-feedback');
+ const key=currentCourse.title+'_'+currentIndex,q=getLessonQuiz(currentCourse,currentIndex),feedback=document.querySelector('#quiz-feedback');
  if(JSON.parse(localStorage.getItem('ee_quiz_done')||'{}')[key]){feedback.textContent='✓ تم احتساب نقاط هذا الاختبار مسبقاً.';return}
  if(Number(option.dataset.answer)===q.c){
   const done=JSON.parse(localStorage.getItem('ee_quiz_done')||'{}');done[key]=true;localStorage.setItem('ee_quiz_done',JSON.stringify(done));

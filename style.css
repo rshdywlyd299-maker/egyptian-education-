@@ -111,3 +111,23 @@ body.dark-mode .course-extra-tools select{background:#1b263b;border-color:#34415
 
 /* Keep the student account button visible on mobile; the generic ghost rule hides it otherwise. */
 @media(max-width:650px){.top>div .account-entry{display:inline-block!important;padding:8px 9px;font-size:10px;white-space:nowrap}.top>div .theme-toggle{display:none!important}}
+
+/* Egyptian Education Plus */
+.academy-plus{background:var(--plus-bg,#f7f8fc)}
+.plus-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.plus-card,.plus-workspace{background:var(--plus-card,#fff);border:1px solid var(--plus-line,#e8eaf2);border-radius:16px;padding:20px}
+.plus-card>span{font-size:28px}.plus-card h3{font-size:15px;margin:12px 0 5px}.plus-card p,.plus-note{font-size:11px;color:#8992a6;line-height:1.9;min-height:40px}
+.plus-card button,.plus-list button,.path-row button{border:1px solid #e2defd;background:#f5f3ff;color:#6254d7;border-radius:9px;padding:9px 12px;font:700 11px Cairo;cursor:pointer}
+.plus-workspace{margin-top:20px;scroll-margin-top:90px}.plus-work-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.plus-work-head h3{margin:0}.plus-work-head button{border:0;background:#f1f2f7;border-radius:8px;padding:8px 12px;font:700 11px Cairo;cursor:pointer}
+.plus-workspace label{display:block;font-size:12px;font-weight:700;margin:12px 0}.plus-workspace input,.plus-workspace textarea,.plus-workspace select{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #e1e5ee;border-radius:9px;background:#fff;color:#26334d;font:12px Cairo;box-sizing:border-box}
+.plus-primary{background:#6858e8;color:white;border:0;border-radius:9px;padding:11px 16px;font:800 12px Cairo;cursor:pointer;margin-top:12px}
+.plus-list{display:grid;gap:10px}.plus-list article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #eceef4;border-radius:10px;flex-wrap:wrap}.plus-list span,.plus-empty{font-size:11px;color:#8992a6}.plus-list p{width:100%;margin:3px 0;font-size:12px;line-height:1.8}
+.path-row{padding:15px 0;border-bottom:1px solid #eceef4}.path-row>span{font-size:10px;color:#6858e8;font-weight:800}.path-row h4{margin:5px 0}.path-row p{font-size:11px;color:#8992a6}.path-row button{margin:4px}
+.exam-meta{display:flex;justify-content:space-between;padding:12px;background:#f7f6ff;border-radius:10px}.exam-meta strong{color:#c05b37;font-variant-numeric:tabular-nums}.exam-progress{height:6px;background:#eee;border-radius:10px;margin:12px 0}.exam-progress i{display:block;height:100%;background:#6858e8;border-radius:10px}
+.exam-q{border:1px solid #eceef4;border-radius:11px;margin:12px 0;padding:14px}.exam-q legend{font-size:13px;font-weight:800;padding:0 5px}.exam-q label{display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer}.exam-q input{width:auto;margin:0}.exam-result{text-align:center;padding:25px}.exam-result>b{font-size:38px;color:#6858e8}.exam-result h3{font-size:30px;margin:8px}
+.report-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.report-stats>b{background:#f7f6ff;padding:16px;border-radius:10px;text-align:center;font-size:22px;color:#6858e8}.report-stats small{display:block;font-size:10px;color:#8992a6}
+.table-scroll{overflow:auto}.table-scroll table{width:100%;border-collapse:collapse;font-size:11px}.table-scroll td,.table-scroll th{padding:10px;border-bottom:1px solid #eceef4;text-align:right}
+.coach-answer{white-space:pre-wrap;background:#f7f6ff;border-radius:10px;padding:15px;line-height:1.9;font:12px/1.9 Cairo;margin-top:15px;overflow:auto}
+body.dark-mode .academy-plus{--plus-bg:#111b2e}body.dark-mode .plus-card,body.dark-mode .plus-workspace{--plus-card:#1a263b;--plus-line:#303c59;background:#1a263b;border-color:#303c59;color:#e8ecf7}body.dark-mode .plus-card p,body.dark-mode .plus-note{color:#aab5c9}body.dark-mode .plus-workspace input,body.dark-mode .plus-workspace textarea,body.dark-mode .plus-workspace select{background:#172238;border-color:#35435f;color:#e8ecf7}body.dark-mode .plus-list article,body.dark-mode .path-row,body.dark-mode .table-scroll td,body.dark-mode .table-scroll th{border-color:#303c59}body.dark-mode .exam-q{border-color:#303c59}body.dark-mode .exam-meta,body.dark-mode .report-stats>b,body.dark-mode .coach-answer{background:#172238;color:#e8ecf7}
+@media(max-width:900px){.plus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.plus-grid{grid-template-columns:1fr}.plus-card{padding:16px}.plus-list article{align-items:flex-start;flex-direction:column}.exam-q{padding:10px}}

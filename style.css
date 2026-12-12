@@ -295,3 +295,7 @@ body.dark-mode .progress,body.dark-mode .exam-meta,body.dark-mode .report-stats>
 body.dark-mode .brand,body.dark-mode .top nav a,body.dark-mode .dash h2,body.dark-mode .twins b{color:#eaf1f4}body.dark-mode .hero p,body.dark-mode .heading p,body.dark-mode .tile p,body.dark-mode .course p,body.dark-mode .stats small,body.dark-mode .bottom p{color:#afc0cc}
 body.dark-mode .progress-panel{background:#173b3b;border-color:#2e5d58}body.dark-mode .progress-panel h3{color:#eaf1f4}body.dark-mode .lesson-notes{background:#122a40;border-color:#29445a}body.dark-mode .lesson-notes textarea{background:#0d2235;border-color:#34536a;color:#eaf1f4}
 @media(max-width:760px){.brand-mark{width:36px;height:36px}.top nav.open{background:var(--brand-paper);border:1px solid var(--brand-line);box-shadow:var(--brand-shadow)}}
+
+/* Real hero progress bar (width driven by --p) and clickable track tiles */
+.progress i{background:linear-gradient(90deg,var(--brand-teal,#988cff) var(--p,0%),rgba(127,127,140,.22) var(--p,0%))}
+.tile[data-track]:focus-visible{outline:3px solid var(--brand-gold,#8277ff);outline-offset:3px}

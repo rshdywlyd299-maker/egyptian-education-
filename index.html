@@ -12,6 +12,17 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
 <link href="data:image/png;base64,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" rel="icon" type="image/png"/>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('learnit-theme');
+    const systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (systemLight ? 'light' : 'dark');
+  } catch (_) {
+    document.documentElement.dataset.theme = 'dark';
+  }
+})();
+</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
 :root{color-scheme:dark;--bg:#07131b;--bg-soft:#0b1a23;--panel:#0d2029;--panel-light:#122a33;--line:rgba(199,227,219,.12);--line-strong:rgba(199,227,219,.2);--text:#f2f5ef;--muted:#9daead;--muted-2:#70827f;--green:#a8f279;--green-bright:#c0ff8a;--green-deep:#173e2c;--blue:#83baf4;--radius:22px;--mono:'IBM Plex Mono',monospace;--font:'Cairo',Tahoma,Arial,sans-serif;--page:1160px}
@@ -417,7 +428,8 @@
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   let saved = null;
   try { saved = localStorage.getItem('learnit-theme'); } catch (_) {}
-  const systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  const systemLight = media && media.matches;
   const applyTheme = (theme) => {
     const light = theme === 'light';
     root.dataset.theme = light ? 'light' : 'dark';
@@ -435,6 +447,11 @@
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     applyTheme(next);
     try { localStorage.setItem('learnit-theme', next); } catch (_) {}
+  });
+  media?.addEventListener?.('change', event => {
+    let preference = null;
+    try { preference = localStorage.getItem('learnit-theme'); } catch (_) {}
+    if (preference !== 'light' && preference !== 'dark') applyTheme(event.matches ? 'light' : 'dark');
   });
 })();
 </script>

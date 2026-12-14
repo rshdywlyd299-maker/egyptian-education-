@@ -366,6 +366,170 @@ a:focus-visible,button:focus-visible,input:focus-visible,.hobby-card:focus-visib
 }
 </style>
 
+
+<style id="learnit-crap-system">
+/* LEARNIT design system — Contrast, Repetition, Alignment, Proximity */
+:root{
+  --learnit-radius-sm:12px;
+  --learnit-radius-md:18px;
+  --learnit-radius-lg:26px;
+  --learnit-space-section:clamp(68px,8vw,104px);
+  --learnit-shadow:0 18px 48px rgba(0,0,0,.18);
+  --learnit-focus:0 0 0 4px rgba(168,242,121,.18);
+}
+html{scroll-behavior:smooth}
+body{letter-spacing:0;line-height:1.85}
+.container{width:min(1160px,calc(100% - 56px))}
+.section-pad{padding-block:var(--learnit-space-section)}
+.section-heading{
+  width:100%;max-width:100%;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);
+  align-items:end;gap:clamp(20px,4vw,48px);
+  padding-bottom:22px;margin-bottom:32px;
+  border-bottom:1px solid var(--line)
+}
+.section-heading>div{min-width:0}
+.section-heading h2{max-width:760px;line-height:1.35;letter-spacing:-.7px}
+.section-intro{max-width:340px;margin:0 0 4px;line-height:2.05}
+.eyebrow{display:flex;align-items:center;gap:9px;letter-spacing:.25px}
+.section-heading .eyebrow{margin-bottom:9px}
+.pathways .section-heading{border:0;padding:0}
+.path-grid,.resource-grid,.hobby-grid{
+  align-items:stretch;
+  grid-auto-rows:1fr
+}
+.path-grid{gap:18px}
+.path-card,.resource-card,.hobby-card,.note-panel,.about-card,.hobby-channel-panel{
+  border-radius:var(--learnit-radius-md);
+  border-color:var(--line-strong)
+}
+.path-card{
+  min-height:300px;padding:clamp(22px,3vw,32px);
+  box-shadow:0 8px 26px rgba(0,0,0,.08)
+}
+.path-card h3{line-height:1.45;max-width:440px}
+.path-card>div:nth-child(2)>p:last-child{max-width:390px;line-height:2}
+.path-icon{border-radius:14px}
+.resource-toolbar{gap:20px;margin-bottom:22px}
+.search-box{height:50px;border-radius:var(--learnit-radius-sm);padding-inline:16px}
+.search-box input{font-size:13px}
+.resource-grid{gap:16px}
+.resource-card{
+  min-height:260px;padding:22px;
+  box-shadow:0 8px 24px rgba(0,0,0,.07)
+}
+.resource-card-head{margin-bottom:16px}
+.resource-card h3{font-size:16px;line-height:1.5;margin:8px 0 7px}
+.resource-card>p{font-size:12px;line-height:2;max-width:38ch}
+.resource-tag{letter-spacing:.1px}
+.card-visit{padding-top:18px}
+.hobbies{padding-block:var(--learnit-space-section)}
+.hobby-filters{gap:10px;margin:0 0 24px}
+.filter-chip{padding:9px 16px;border-radius:999px;font-size:11px}
+.hobby-grid{gap:15px}
+.hobby-card{min-height:180px;padding:18px}
+.hobby-card>div{max-width:100%;min-width:0}
+.hobby-card h3{font-size:14px;line-height:1.5}
+.hobby-card p{max-width:34ch;line-height:1.8}
+.hobby-channel-panel{margin-top:24px;padding:clamp(18px,3vw,30px)}
+.hobby-channel-panel-head{gap:20px}
+.hobby-channel-results{gap:16px}
+.learning-note{padding-block:var(--learnit-space-section)}
+.note-panel{padding:clamp(28px,5vw,56px);gap:clamp(24px,4vw,48px)}
+.note-content h2{line-height:1.35}
+.note-side{border-radius:var(--learnit-radius-md);line-height:1.9}
+.about{padding-bottom:var(--learnit-space-section)}
+.about-card{padding:clamp(24px,4vw,44px);gap:clamp(24px,4vw,42px)}
+.contact-links{gap:10px}
+.contact-link{border-radius:var(--learnit-radius-sm);padding:10px 14px}
+.site-footer{margin-top:8px}
+.button,.nav-cta,.theme-toggle,.filter-chip,.contact-link{
+  transition:transform .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease
+}
+.button{border-radius:var(--learnit-radius-sm);font-weight:900}
+.button-primary{box-shadow:0 8px 22px rgba(168,242,121,.16)}
+.button-primary:hover{box-shadow:0 12px 28px rgba(168,242,121,.24)}
+.nav-link{border-radius:var(--learnit-radius-sm)}
+.theme-toggle{border-radius:var(--learnit-radius-sm)}
+a:focus-visible,button:focus-visible,input:focus-visible,.hobby-card:focus-visible{
+  outline:2px solid var(--green);outline-offset:4px;box-shadow:var(--learnit-focus)
+}
+::selection{background:var(--green);color:#102016}
+
+/* Consistent alignment and clear grouping in both themes */
+:root[data-theme="light"]{
+  --line:rgba(31,67,48,.12);
+  --line-strong:rgba(31,67,48,.2);
+  --muted:#52665a;
+  --muted-2:#687b70;
+}
+:root[data-theme="light"] body{color:#1b3026}
+:root[data-theme="light"] .section-heading{border-bottom-color:rgba(31,67,48,.14)}
+:root[data-theme="light"] .section-intro,
+:root[data-theme="light"] .hero-lead{color:#52665a}
+:root[data-theme="light"] .nav-link{color:#435b4c}
+:root[data-theme="light"] .nav-link:hover,
+:root[data-theme="light"] .nav-link.active{color:#245b35;background:rgba(65,139,74,.1)}
+:root[data-theme="light"] .path-card{
+  border-color:rgba(255,255,255,.28);
+  box-shadow:0 12px 30px rgba(28,55,37,.12)
+}
+:root[data-theme="light"] .path-card .path-link{color:#f2f7ef}
+:root[data-theme="light"] .resource-card{
+  border-color:rgba(31,67,48,.16);
+  box-shadow:0 10px 28px rgba(31,67,48,.07)
+}
+:root[data-theme="light"] .resource-card h3{color:#f5f8f2}
+:root[data-theme="light"] .resource-card>p{color:rgba(255,255,255,.86)}
+:root[data-theme="light"] .resource-card .card-visit{color:#f1f7ed}
+:root[data-theme="light"] .hobby-card{
+  border-color:rgba(255,255,255,.22);
+  box-shadow:0 10px 28px rgba(20,45,31,.1)
+}
+:root[data-theme="light"] .hobby-card h3{color:#fff}
+:root[data-theme="light"] .hobby-card p{color:rgba(255,255,255,.88)}
+:root[data-theme="light"] .hobby-card .hobby-number{color:rgba(255,255,255,.86)}
+:root[data-theme="light"] .note-panel{
+  border-color:rgba(45,105,59,.18);
+  box-shadow:0 16px 38px rgba(31,67,48,.08)
+}
+:root[data-theme="light"] .note-side p{color:#dce8df}
+:root[data-theme="light"] .about-copy{color:#52665a}
+:root[data-theme="light"] .contact-link{color:#294738}
+:root[data-theme="light"] .site-footer{background:rgba(239,247,240,.86)}
+:root[data-theme="light"] .footer-main>p,
+:root[data-theme="light"] .back-top{color:#52665a}
+
+/* Small screens: keep the same visual hierarchy without crowding */
+@media(max-width:900px){
+  .container{width:calc(100% - 44px)}
+  .section-heading{grid-template-columns:1fr;gap:7px;align-items:start}
+  .section-intro{max-width:560px}
+  .path-card{min-height:270px}
+  .resource-card{min-height:240px}
+}
+@media(max-width:640px){
+  .container{width:calc(100% - 32px)}
+  .section-pad,.hobbies,.learning-note{padding-block:58px}
+  .section-heading{gap:5px;padding-bottom:16px;margin-bottom:22px}
+  .section-heading h2{font-size:clamp(27px,8vw,33px)}
+  .section-intro{font-size:11px}
+  .path-grid,.resource-grid,.hobby-grid{grid-template-columns:1fr;gap:11px}
+  .path-card{min-height:235px;padding:22px}
+  .resource-card{min-height:205px;padding:18px}
+  .hobby-card{min-height:150px;padding:15px}
+  .hobby-card>div{padding-top:42px}
+  .hobby-filters{gap:7px;margin-bottom:18px}
+  .filter-chip{padding:8px 12px;font-size:10px}
+  .note-panel{padding:25px 20px;gap:18px}
+  .about-card{padding:23px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .button,.nav-link,.theme-toggle,.filter-chip,.contact-link,.path-card,.resource-card,.hobby-card{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#main">انتقل إلى المحتوى</a>

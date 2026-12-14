@@ -289,6 +289,83 @@ a:focus-visible,button:focus-visible,input:focus-visible,.hobby-card:focus-visib
 }
 
 </style>
+
+<style id="learnit-visual-images">
+/* LEARNIT visual upgrade: photographic imagery for hobbies and learning sections */
+.hobby-card{
+  position:relative;isolation:isolate;overflow:hidden;min-height:174px;
+  align-items:flex-end;padding:16px 18px;border-radius:17px;
+  background-color:#10242c;background-image:none;
+}
+.hobby-card::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background-image:var(--hobby-image);background-size:cover;background-position:center;
+  transform:scale(1);transition:transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.hobby-card::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,rgba(3,12,17,.97) 0%,rgba(3,12,17,.72) 43%,rgba(3,12,17,.16) 100%);
+}
+.hobby-card:hover::before,.hobby-card:focus-visible::before{transform:scale(1.07)}
+.hobby-card:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.hobby-card .hobby-emoji{
+  position:absolute;top:13px;right:13px;width:39px;height:39px;
+  border:1px solid rgba(255,255,255,.28);background:rgba(7,19,27,.56);
+  color:#fff;backdrop-filter:blur(8px);box-shadow:0 5px 18px rgba(0,0,0,.2)
+}
+.hobby-card>div{position:relative;z-index:1;margin-top:auto;padding-top:46px}
+.hobby-card h3{color:#fff;font-size:14px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hobby-card p{color:rgba(255,255,255,.83);font-size:10px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.hobby-card .hobby-number{
+  top:15px;left:15px;color:rgba(255,255,255,.88);
+  font:10px var(--mono);text-shadow:0 1px 8px rgba(0,0,0,.55)
+}
+.hobby-card:nth-child(1){--hobby-image:url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=82")}
+.hobby-card:nth-child(2){--hobby-image:url("https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=82")}
+.hobby-card:nth-child(3){--hobby-image:url("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=82")}
+.hobby-card:nth-child(4){--hobby-image:url("https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=82")}
+.hobby-card:nth-child(5){--hobby-image:url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=82")}
+.hobby-card:nth-child(6){--hobby-image:url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=82")}
+.hobby-card:nth-child(7){--hobby-image:url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=82")}
+.hobby-card:nth-child(8){--hobby-image:url("https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=82")}
+.hobby-card:nth-child(9){--hobby-image:url("https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=82")}
+.hobby-card:nth-child(10){--hobby-image:url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=82")}
+.hobby-card:nth-child(11){--hobby-image:url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=82")}
+
+/* Main learning paths */
+.path-card{isolation:isolate;overflow:hidden;background-size:cover;background-position:center}
+.path-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.34;background-size:cover;background-position:center;transition:transform .6s ease}
+.path-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(7,19,27,.97),rgba(7,19,27,.78) 62%,rgba(7,19,27,.38))}
+.path-card:hover::before{transform:scale(1.05)}
+.path-education::before{background-image:url("https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1200&q=82")}
+.path-hobbies::before{background-image:url("https://images.unsplash.com/photo-1455390582262-044c424a6a2a?auto=format&fit=crop&w=1200&q=82")}
+
+/* Educational resource cards */
+#resource-grid .resource-card{
+  overflow:hidden;isolation:isolate;
+  background-color:rgba(12,28,35,.9);background-size:cover;background-position:center;
+  transition:transform .25s ease,border-color .22s ease,background-color .22s ease;
+}
+#resource-grid .resource-card:nth-child(1){background-image:linear-gradient(180deg,rgba(7,19,27,.35),rgba(7,19,27,.97) 76%),url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80")}
+#resource-grid .resource-card:nth-child(2){background-image:linear-gradient(180deg,rgba(7,19,27,.32),rgba(7,19,27,.97) 76%),url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80")}
+#resource-grid .resource-card:nth-child(3){background-image:linear-gradient(180deg,rgba(7,19,27,.32),rgba(7,19,27,.97) 76%),url("https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=900&q=80")}
+#resource-grid .resource-card:nth-child(4){background-image:linear-gradient(180deg,rgba(7,19,27,.32),rgba(7,19,27,.97) 76%),url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80")}
+#resource-grid .resource-card:nth-child(5){background-image:linear-gradient(180deg,rgba(7,19,27,.32),rgba(7,19,27,.97) 76%),url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80")}
+#resource-grid .resource-card:nth-child(6){background-image:linear-gradient(180deg,rgba(7,19,27,.32),rgba(7,19,27,.97) 76%),url("https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80")}
+#resource-grid .resource-card:hover{background-color:rgba(17,40,43,.9)}
+@media(max-width:700px){
+  .hobby-card{min-height:155px;padding:13px}
+  .hobby-card .hobby-emoji{width:34px;height:34px;top:10px;right:10px;font-size:17px}
+  .hobby-card .hobby-number{top:12px;left:12px}
+  .hobby-card>div{padding-top:40px}
+  .hobby-card h3{font-size:12px}
+  .hobby-card p{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hobby-card::before,.path-card::before{transition:none}
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#main">انتقل إلى المحتوى</a>

@@ -1,18 +1,19 @@
 {
-  "name": "Egyptian Education",
-  "short_name": "Egyptian Edu",
-  "description": "منصة تعليمية عربية للتعلم والاختبارات دون اتصال بعد أول زيارة",
+  "id": "./",
+  "name": "LEARNIT — تعلّم، اكتشف، انطلق",
+  "short_name": "LEARNIT",
+  "description": "منصة LEARNIT التعليمية العربية للتعلم واكتشاف المهارات والهوايات.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f4e9",
-  "theme_color": "#123d63",
+  "background_color": "#07131b",
+  "theme_color": "#07131b",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

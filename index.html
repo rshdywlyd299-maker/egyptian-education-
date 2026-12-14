@@ -5,6 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#07131b" name="theme-color"/>
+<link rel="manifest" href="./manifest.json"/>
 <meta content="LEARNIT — مساحة واحدة للطلاب تجمع مصادر التعليم، المهارات والهوايات لتبدأ خطوتك التالية بثقة." name="description"/>
 <title>LEARNIT — تعلّم، اكتشف، انطلق</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -315,5 +316,50 @@
   if (year) year.textContent = String(new Date().getFullYear());
 })();
 </script>
+
+<script>
+(() => {
+  'use strict';
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  let installPrompt = null;
+  const installButton = document.createElement('button');
+  installButton.type = 'button';
+  installButton.textContent = 'تثبيت LEARNIT';
+  installButton.setAttribute('aria-label', 'تثبيت منصة LEARNIT على الجهاز');
+  Object.assign(installButton.style, {
+    position:'fixed', bottom:'18px', left:'18px', zIndex:'9999',
+    padding:'12px 18px', border:'0', borderRadius:'999px',
+    background:'#159b8c', color:'#fff', font:'700 14px Cairo, sans-serif',
+    boxShadow:'0 8px 24px rgba(0,0,0,.22)', cursor:'pointer',
+    display: standalone ? 'none' : 'block'
+  });
+  document.body.appendChild(installButton);
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.style.display = standalone ? 'none' : 'block';
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    installButton.style.display = 'none';
+    installButton.textContent = 'تم تثبيت LEARNIT';
+  });
+  installButton.addEventListener('click', async () => {
+    if (installPrompt) {
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      return;
+    }
+    alert('لتثبيت LEARNIT: افتح قائمة المتصفح ⋮ ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».');
+  });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(error => console.error('PWA registration failed:', error));
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
